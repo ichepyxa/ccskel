@@ -38,10 +38,10 @@ $(TARGET): $(OBJ_FILES) | $(BIN_DIR)
 		$(CC) $(CFLAGS) $(LDFLAGS) $(RPATH_FLAGS) $(OBJ_FILES) ${LDLIBS} -o $(TARGET)
 
 		@echo "[ Копирование билиотек в папку $(BIN_LIBS_DIR) ]"
-		cp -r ./external/lib $(BIN_LIBS_DIR)
+		cp -R ./external/lib/ $(BIN_LIBS_DIR)
 
 		@echo "[ Копирование assets в папку $(BIN_ASSETS) ]"
-		cp -r ./assets $(BIN_ASSETS)
+		cp -R ./assets/ $(BIN_ASSETS)
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
 		@mkdir -p $(dir $@)
